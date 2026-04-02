@@ -1,0 +1,543 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    /* --- 1. PALETA DE COLORES PRINCIPAL --- */
+    --primary: #570013;           /* Deep Burgundy */
+    --primary-container: #800020; /* Velvet Depth */
+    --on-primary: #ffffff;
+    
+    --secondary: #fce4ec;         /* Soft Blush */
+    --tertiary: #d4af37;          /* Champagne Gold */
+    
+    /* El "Pure Black" está prohibido, usamos On-Surface */
+    --on-surface: #1a1c1a; 
+    --on-surface-variant: rgba(26, 28, 26, 0.7);
+
+    /* --- 2. JERARQUÍA DE SUPERFICIES (Physical Layers) --- */
+    --surface: rgb(250, 249, 246);                  /* Base Canvas */
+    --surface-container-lowest: #ffffff; /* High-prominence cards */
+    --surface-container-low: #f4f3f0;    /* Para inputs y fondos sutiles */
+    --surface-container-high: #e9e8e5;   /* Utilitarian (Footers/Filters) */
+    
+    /* --- 3. REGLA "NO-LINE" Y BORDES --- */
+    --ghost-border: rgba(26, 28, 26, 0.15); 
+    --radius-default: 0.25rem; /* 4px para precisión */
+    
+    /* --- 4. TIPOGRAFÍA (Editorial Voice) --- */
+    --font-display: 'Noto Serif', serif; /* Playfair surrogate */
+    --font-body: 'Inter', sans-serif;    /* Invisible precision */
+    
+    /* Letter Spacing específico */
+    --ls-display: -0.02em;  /* Tighter for premium feel */
+    --ls-label: 0.05em;     /* Luxury brand stamp */
+
+    /* --- 5. ELEVACIÓN Y EFECTOS --- */
+    /* Ambient Shadow: Soft glow, no pesada */
+    --shadow-ambient: 0 20px 40px rgba(26, 28, 26, 0.05);
+    
+    /* Glassmorphism (Signature Component) */
+    --glass-bg: rgba(250, 249, 246, 0.7);
+    --glass-blur: blur(12px);
+
+    /* --- 6. ESPACIADO (Luxury of Space) --- */
+    --space-luxury-md: 20px; 
+    --space-luxury-lg: 24px; 
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    line-height: 1.5;
+    background-color: var(--surface);
+    /* Usamos la fuente Body para lectura general, reservamos Display para títulos */
+    font-family: var(--font-body); 
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto; /* Mantiene la proporción original */
+}
+
+input, button, textarea, select {
+    font: inherit;
+}
+
+p, h1, h2, h3, h4 {
+    overflow-wrap: break-word;
+}
+
+/* --- Menú de navegación --- */
+.header-container {
+    padding: 10px 20px;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-left: auto;
+    margin-right: auto;
+    position: fixed;
+    top: 0;
+    /* Aplicando las variables de Glassmorphism */
+    background-color: var(--glass-bg);
+    backdrop-filter: var(--glass-blur); 
+    -webkit-backdrop-filter: var(--glass-blur);
+    z-index: 1000;
+}
+
+.logo {
+    color: var(--primary);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: var(--ls-display);
+}
+
+.lista, li, a {
+    display: flex;
+    gap: 50px;
+    text-decoration: none;
+    color: var(--on-surface);
+}
+
+a:hover {
+    color: var(--primary);
+    /* Corrección de sintaxis para el hover */
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+}
+
+.lista li a:active,
+.lista li a:focus {
+    color: var(--primary);
+    /* Respetando la prohibición del 1px solid */
+    border-bottom: 2px solid var(--primary);
+}
+
+.buscar {
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.contenido {
+    max-width: 1150px; 
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+    width: 100%;
+}
+
+/* --- Inicio de página --- */
+#inicio {
+    display: flex;
+    margin: 200px 0;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    gap: 50px;
+}
+
+h1 {
+    color: var(--primary);
+    font-size: 5.5em;
+    font-weight: 400;
+    /* Corrección: El título principal debe usar la fuente Display */
+    font-family: var(--font-display);
+    letter-spacing: var(--ls-display);
+}
+
+#inicio p {
+    margin-top: 25px;
+    color: var(--on-surface-variant); /* Mejor legibilidad */
+    font-size: 20px;
+}
+
+#inicio button {
+    background-color: var(--primary);
+    color: var(--on-primary);
+    padding: 5px 10px;
+    font-size: 18px;
+    height: 50px;
+    width: 280px;
+    border: none;
+    border-radius: var(--radius-default);
+    margin-top: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.esplorar:hover {
+    transform: translateY(-2px);
+    background-color: var(--primary-container); /* Usando variable */
+    box-shadow: var(--shadow-ambient);
+}
+
+#inicio img {
+    /* Corrección: Un tamaño lógico que no rompa el layout */
+    width: 100%;
+    max-width: 600px; 
+    box-shadow: var(--shadow-ambient);
+    border-radius: var(--radius-default);
+}
+
+/* --- Productos --- */
+#catalogo {
+    display: block;
+    margin-bottom: 100px;
+}
+
+#catalogo h2 {
+    font-family: var(--font-display);
+    font-size: 2.5em;
+    font-weight: 400;
+    color: var(--primary);
+    margin-bottom: 40px;
+    letter-spacing: var(--ls-display);
+}
+
+#catalogo p {
+    color: var(--on-surface);
+}
+
+.descripcion {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 80px;
+}
+
+.ver {
+    border: none;
+    /* Corrección: Reemplazo del 1px solid por un borde de 2px con ghost-border */
+    border-bottom: 2px solid var(--ghost-border); 
+    color: var(--primary);
+    margin-bottom: 5px;
+    font-weight: 300;
+    font-size: 20px;
+    background-color: transparent;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.ver:hover {
+    border-bottom: 2px solid var(--primary);
+}
+
+#catalogo .ramo {
+    width: 350px;
+    height: 420px;
+    border-radius: var(--radius-default);
+    object-fit: cover; /* Evita que las fotos se deformen */
+}
+
+.conteido-tarjeta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.tarjeta h3 {
+    font-family: var(--font-display);
+    margin-top: 20px;
+    font-weight: 400;
+    color: var(--primary);
+}
+
+/* --- Testimonios --- */
+#testimonios {
+    margin-bottom: 100px;
+}
+
+#testimonios h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--primary);
+    margin-bottom: 50px;
+    letter-spacing: var(--ls-display);
+}
+
+.testimonios-tarjeta {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
+blockquote {
+    background-color: var(--surface-container-low);
+    width: 500px;
+    min-height: 100px;
+    padding: var(--space-luxury-lg);
+    align-items: center;
+    text-align: center;
+    color: var(--primary);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    /* Corrección: Usando tu sombra ambient en lugar de la negra pura */
+    box-shadow: var(--shadow-ambient);
+    border-radius: var(--radius-default);
+}
+
+/* --- Formulario --- */
+#contacto {
+    display: flex;
+    flex-direction: row;
+    height: 500px;
+    justify-content: space-between;
+    margin: auto;
+    margin-bottom: 100px;
+}
+
+#contacto h3 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    min-height: 400px;
+    background-color: var(--surface-container-high);
+    padding: var(--space-luxury-lg);
+    gap: 15px;
+    justify-content: center;
+    border-radius: var(--radius-default);
+    align-items: center;
+}
+
+.formulario label {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    color: var(--on-surface);
+    width: 100%;
+    letter-spacing: var(--ls-label);
+}
+
+.formulario input,
+.formulario textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: var(--radius-default);
+    border: 2px solid transparent; 
+    background-color: var(--surface-container-lowest);
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+.formulario input {
+    height: 50px;
+}
+
+.formulario textarea {
+    height: 80px;
+}
+
+/* Elegante focus status usando ghost border */
+.formulario input:focus,
+.formulario textarea:focus {
+    border: 2px solid var(--ghost-border);
+}
+
+.formulario button {
+    background-color: var(--primary);
+    color: var(--on-primary);
+    padding: 5px 10px;
+    font-size: 18px;
+    height: 50px;
+    width: 100%;
+    border: none;
+    border-radius: var(--radius-default);
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.formulario button:hover {
+    background-color: var(--primary-container);
+}
+
+/* --- Pie de página --- */
+footer {
+    display: flex;
+    justify-content: start;
+    gap: 150px;
+    width: 100%;
+    min-height: 300px;
+    position: relative;
+    background-color: var(--surface-container-high);
+    text-align: center; 
+    padding: 30px;
+    margin: auto;
+}
+
+h4, h6 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.pertenencia {
+    color: var(--primary-container);
+    font-size: 13px;
+    font-weight: 400;
+    text-align: left;
+}
+
+.hiperVinculo {
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+
+/*  =========================================
+    7. DISEÑO RESPONSIVE (Media Queries)
+    ========================================= */
+
+/* --- Tabletas y Pantallas Medianas (hasta 992px) --- */
+@media (max-width: 992px) {
+    h1 {
+        font-size: 4em; /* Reducimos un poco el título principal */
+    }
+
+    #inicio {
+        gap: 20px;
+    }
+
+    /* Ajustamos el catálogo para que las tarjetas se centren mejor */
+    .conteido-tarjeta {
+        justify-content: center;
+        gap: 30px;
+    }
+
+    /* Reducimos el espacio excesivo en el footer */
+    footer {
+        gap: 50px;
+    }
+}
+
+/* --- Teléfonos Móviles (hasta 768px) --- */
+@media (max-width: 768px) {
+    /* 1. Navegación */
+    .header-container {
+        flex-direction: column;
+        height: auto;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+
+    .lista {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0;
+    }
+
+    /* 2. Sección Inicio (Hero) */
+    #inicio {
+        flex-direction: column;
+        text-align: center;
+        height: auto;
+        margin: 150px 0 80px 0; /* Espacio extra arriba por el menú apilado */
+    }
+
+    h1 {
+        font-size: 3em; /* Tamaño manejable en móvil */
+    }
+
+    #inicio button {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* 3. Catálogo */
+    .descripcion {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 40px;
+    }
+
+    #catalogo .ramo {
+        width: 100%; /* La imagen tomará todo el ancho de la tarjeta */
+        max-width: 350px; 
+        height: auto;
+        aspect-ratio: 4/5; /* Mantiene la proporción elegante sin deformarse */
+    }
+
+    /* 4. Testimonios */
+    .testimonios-tarjeta {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    blockquote {
+        width: 100%;
+        max-width: 400px; /* Evita que el contenedor sea más ancho que la pantalla */
+        height: auto;
+    }
+
+    /* 5. Contacto */
+    #contacto {
+        flex-direction: column;
+        height: auto;
+        gap: 50px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .formulario {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    /* 6. Footer */
+    footer {
+        flex-direction: column;
+        gap: 40px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .pertenencia {
+        text-align: center;
+    }
+}
+
+/* --- Teléfonos Pequeños (hasta 480px) --- */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2.5em; 
+    }
+
+    .lista {
+        font-size: 14px; /* Ajuste sutil para que los enlaces quepan mejor */
+        gap: 15px;
+    }
+
+    #inicio button {
+        width: 100%; /* Botón de bloque completo en móviles pequeños */
+    }
+}
